@@ -1,0 +1,358 @@
+.cz-layout,
+.cz-auth {
+  --green: #00532d;
+  --bright: #00b52d;
+  --ink: #14251c;
+  --muted: #687970;
+  --line: #dfe9e2;
+  color: var(--ink);
+  background: #f7f9f7;
+  min-height: 100dvh;
+  font-family: inherit;
+}
+.cz-layout *,
+.cz-auth * {
+  box-sizing: border-box;
+}
+.cz-layout a,
+.cz-auth a {
+  text-decoration: none;
+}
+.cz-layout {
+  display: flex;
+}
+.cz-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background: white;
+  border-right: 1px solid var(--line);
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+.cz-logo {
+  width: 145px;
+  max-width: 100%;
+  margin-bottom: 24px;
+}
+.cz-sidebar small,
+.cz-kicker {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.cz-sidebar a,
+.cz-sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+}
+.cz-sidebar a.router-link-active:not(:first-child) {
+  background: #eaf8ef;
+  color: var(--green);
+}
+.cz-sidebar i {
+  width: 20px;
+}
+.cz-store-name {
+  padding: 18px 12px 5px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.cz-side-bottom {
+  margin-top: auto;
+}
+.cz-work {
+  min-width: 0;
+  flex: 1;
+}
+.cz-top {
+  height: 72px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 32px;
+  font-weight: 700;
+}
+.cz-top a {
+  margin-left: auto;
+}
+.cz-main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 32px;
+}
+.cz-menu,
+.cz-scrim {
+  display: none;
+}
+.cz-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.cz-heading h1,
+.cz-auth h1 {
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin: 8px 0;
+}
+.cz-heading p,
+.cz-muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+.cz-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 24px #00532d05;
+}
+.cz-card h2 {
+  font-size: 19px;
+  font-weight: 750;
+  margin-bottom: 12px;
+}
+.cz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+}
+.cz-form {
+  display: grid;
+  gap: 16px;
+}
+.cz-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.cz-form input:not([type='checkbox']),
+.cz-form select,
+.cz-form textarea {
+  width: 100%;
+  border: 1px solid #cfded3;
+  background: white;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 16px;
+  color: var(--ink);
+  outline: none;
+}
+.cz-form input:focus,
+.cz-form select:focus,
+.cz-form textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #00532d15;
+}
+.cz-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.cz-form label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cz-btn,
+.cz-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cz-btn {
+  background: var(--green);
+  color: white !important;
+}
+.cz-outline {
+  border: 1px solid var(--line);
+  color: var(--green);
+  background: white;
+}
+.cz-btn:disabled,
+.cz-outline:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cz-link {
+  color: var(--green);
+  font-weight: 700;
+}
+.cz-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cz-pill {
+  display: inline-block;
+  background: #eaf8ef;
+  color: var(--green);
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.cz-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cz-row:last-child {
+  border: 0;
+}
+.cz-stat {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--green);
+}
+.cz-auth {
+  display: grid;
+  grid-template-columns: minmax(280px, 34%) 1fr;
+  padding: 12px;
+  gap: 12px;
+}
+.cz-promo {
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 90% 10%, #148d48, transparent 50%),
+    linear-gradient(145deg, #00532d, #00351e);
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100dvh - 24px);
+}
+.cz-promo h2 {
+  font-size: clamp(32px, 4vw, 55px);
+  line-height: 1.05;
+  font-weight: 800;
+  margin: 20px 0;
+}
+.cz-auth-body {
+  background: white;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+.cz-login-form {
+  width: 100%;
+  max-width: 420px;
+}
+.cz-steps {
+  display: flex;
+  gap: 6px;
+  margin: 20px 0;
+}
+.cz-steps span {
+  height: 5px;
+  flex: 1;
+  border-radius: 10px;
+  background: #dfe9e2;
+}
+.cz-steps .active {
+  background: var(--bright);
+}
+.cz-preview {
+  width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f7f9f7;
+}
+.cz-auth .cz-logo {
+  background: white;
+  border-radius: 12px;
+  padding: 8px;
+}
+.cz-mobile-logo {
+  display: none;
+}
+@media (max-width: 800px) {
+  .cz-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+  }
+  .cz-sidebar.cz-open {
+    transform: none;
+  }
+  .cz-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #0006;
+    z-index: 59;
+  }
+  .cz-menu {
+    display: block;
+  }
+  .cz-top {
+    padding: 0 16px;
+  }
+  .cz-main {
+    padding: 20px 14px;
+  }
+  .cz-card {
+    padding: 18px;
+  }
+  .cz-auth {
+    display: block;
+    padding: 0;
+    background: white;
+  }
+  .cz-promo {
+    display: none;
+  }
+  .cz-auth-body {
+    min-height: 100dvh;
+    padding: 24px;
+  }
+  .cz-mobile-logo {
+    display: block;
+  }
+  .cz-heading {
+    margin-bottom: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cz-sidebar {
+    transition: none;
+  }
+}

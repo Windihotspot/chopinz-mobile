@@ -1,0 +1,79 @@
+project_id = "chopinz"
+
+# ==========================================
+# CORE SERVICES
+# ==========================================
+# ==========================================
+# AUTHENTICATION
+# ==========================================
+
+
+[functions.checkout-maintenance]
+verify_jwt = false
+
+[functions.cz-administration]
+verify_jwt = false
+
+[functions.cz-auth]
+verify_jwt = false
+
+[functions.cz-businesses]
+verify_jwt = false
+
+[functions.cz-cart]
+verify_jwt = false
+
+[functions.cz-catalogue]
+verify_jwt = false
+
+[functions.cz-checkout]
+verify_jwt = false
+
+[functions.cz-customers]
+verify_jwt = false
+
+[functions.cz-delivery]
+verify_jwt = false
+
+[functions.cz-finance]
+verify_jwt = false
+
+[functions.cz-inventory]
+verify_jwt = false
+
+[functions.cz-marketing]
+verify_jwt = false
+
+[functions.cz-marketplace]
+verify_jwt = false
+
+[functions.cz-orders]
+verify_jwt = false
+
+[functions.cz-payments]
+verify_jwt = false
+
+[functions.cz-support]
+verify_jwt = false
+
+[functions.delivery-webhook]
+verify_jwt = false
+
+[functions.health]
+verify_jwt = false
+
+[functions.jobs]
+verify_jwt = false
+
+[functions.marketing-maintenance]
+verify_jwt = false
+
+[functions.payment-webhook]
+verify_jwt = false
+
+[functions.payment-webhook-flutterwave]
+verify_jwt = false
+
+[functions.payment-webhook-paystack]
+verify_jwt = false
+

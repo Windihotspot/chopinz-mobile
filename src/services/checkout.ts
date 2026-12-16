@@ -1,0 +1,5 @@
+import {get,post} from '@/services/marketplace'
+export const checkout={preview:(fulfillment:unknown)=>post('checkout-preview',{fulfillment}),create:(body:unknown)=>post('checkout-create',body),providers:()=>get('payment-providers'),quotes:(location_id:string,address_id:string)=>get('checkout-delivery-quotes',{location_id,address_id}),orders:()=>get('checkout-orders'),order:(id:string)=>get('checkout-orders',{id}),cancel:(order_id:string)=>post('checkout-cancel',{order_id}),initialize:(order_id:string,provider:string)=>post('payment-initialize',{order_id,provider}),verify:(order_id:string,provider:string,reference:string)=>post('payment-verify',{order_id,provider,reference})}
+export type Attempt={order_id:string,provider:string,reference:string}
+export function remember(a:Attempt){const all=attempts();localStorage.setItem('cz-payment-attempts',JSON.stringify([a,...all.filter(x=>x.reference!==a.reference)].slice(0,100)))}
+export function attempts():Attempt[]{try{return JSON.parse(localStorage.getItem('cz-payment-attempts')||'[]')}catch{return []}}

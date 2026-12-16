@@ -1,0 +1,8 @@
+<script setup lang="ts">
+import {ref,onMounted} from 'vue'
+import {get,post,patch,remove,errorText} from '@/services/marketing'
+import '@/components/marketing/marketing.css'
+const busy=ref(false),error=ref(''),notice=ref('');async function run(fn:()=>Promise<void>){if(busy.value)return;busy.value=true;error.value='';notice.value='';try{await fn()}catch(e){error.value=errorText(e)}finally{busy.value=false}}
+const items=ref<any[]>([]),page=ref(1);async function load(){items.value=(await get('marketing-admin',{page:page.value})).items}async function moderate(id:string,status:string){await run(async()=>{await patch('marketing-admin',{id,status});await load()})}onMounted(()=>run(load))
+</script>
+<template><div class="czm"><header class="czm-hero"><h1>Marketing administration</h1><p>Review moderation</p></header><section class="czm-card"><div v-for="c in items" :key="c.id" class="czm-row"><strong>{{c.rating}} / 5 · {{c.status}}</strong><p>{{c.comment}}</p><p>{{c.seller_response}}</p><button :disabled="busy" @click="moderate(c.id,'approved')">Approve</button><button :disabled="busy" @click="moderate(c.id,'rejected')">Reject</button></div><button :disabled="busy||page===1" @click="page--;run(load)">Previous</button><button :disabled="busy||items.length<25" @click="page++;run(load)">Next</button></section><p v-if="error" class="czm-error" role="alert">{{error}}</p><p v-if="notice" role="status">{{notice}}</p><p v-if="busy">Loading…</p></div></template>

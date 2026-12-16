@@ -1,0 +1,30 @@
+begin;
+create table public.seller_categories(id uuid primary key default gen_random_uuid(),business_id uuid not null references public.businesses on delete cascade,name text not null,slug text not null,active boolean not null default true,unique(business_id,slug),unique(business_id,id));
+alter table public.products add column seller_category_id uuid, add column updated_at timestamptz not null default now(), add constraint seller_category_scope foreign key(business_id,seller_category_id) references public.seller_categories(business_id,id);
+alter table public.products add constraint product_preparation_positive check(preparation_minutes>=0) not valid;
+alter table public.product_variants add constraint variant_compare_price check(compare_at_kobo is null or compare_at_kobo>=price_kobo) not valid;
+create table public.collections(id uuid primary key default gen_random_uuid(),business_id uuid not null references public.businesses on delete cascade,name text not null,slug text not null,description text,active boolean not null default true,unique(business_id,slug));
+create table public.collection_products(id uuid primary key default gen_random_uuid(),collection_id uuid not null references public.collections on delete cascade,product_id uuid not null references public.products on delete cascade,sort_order int not null default 0,unique(collection_id,product_id));
+create table public.product_options(id uuid primary key default gen_random_uuid(),product_id uuid not null references public.products on delete cascade,name text not null,unique(product_id,name));
+create table public.product_option_values(id uuid primary key default gen_random_uuid(),option_id uuid not null references public.product_options on delete cascade,value text not null,unique(option_id,value));
+create table public.modifier_groups(id uuid primary key default gen_random_uuid(),business_id uuid not null references public.businesses on delete cascade,name text not null,min_selections int not null default 0,max_selections int not null default 1,check(min_selections>=0 and max_selections>=min_selections));
+create table public.modifier_options(id uuid primary key default gen_random_uuid(),group_id uuid not null references public.modifier_groups on delete cascade,name text not null,price_kobo bigint not null default 0 check(price_kobo>=0),active boolean not null default true);
+create table public.product_modifiers(id uuid primary key default gen_random_uuid(),product_id uuid not null references public.products on delete cascade,group_id uuid not null references public.modifier_groups on delete cascade,unique(product_id,group_id));
+alter table public.product_images add column media_type text not null default 'image' check(media_type in ('image','video')),add column is_primary boolean not null default false;
+create unique index product_primary_media on public.product_images(product_id) where is_primary;
+update storage.buckets set allowed_mime_types=array['image/jpeg','image/png','image/webp','video/mp4','video/webm'],file_size_limit=20971520 where id='product-media';
+create function private.catalogue_scope_guard() returns trigger language plpgsql set search_path='' as $$ begin
+if TG_TABLE_NAME='collection_products' then if not exists(select 1 from public.collections c join public.products p on p.business_id=c.business_id where c.id=new.collection_id and p.id=new.product_id) then raise exception 'Cross-business collection';end if;
+elsif TG_TABLE_NAME='product_modifiers' then if not exists(select 1 from public.modifier_groups g join public.products p on p.business_id=g.business_id where g.id=new.group_id and p.id=new.product_id) then raise exception 'Cross-business modifier';end if;end if;return new;end $$;
+create trigger collection_scope before insert or update on public.collection_products for each row execute function private.catalogue_scope_guard();
+create trigger modifier_scope before insert or update on public.product_modifiers for each row execute function private.catalogue_scope_guard();
+create function public.catalogue_publish(p_business uuid,p_product uuid,p_status text) returns jsonb language plpgsql set search_path='' as $$ declare p public.products;begin
+select * into p from public.products where id=p_product and business_id=p_business for update;
+if not found or p.status='suspended' or p_status not in ('draft','active','archived') then raise exception 'Invalid product transition';end if;
+if p_status='active' and not exists(select 1 from public.product_variants where product_id=p.id and active) then raise exception 'Active variant required';end if;
+update public.products set status=p_status,updated_at=now() where id=p.id returning * into p;return to_jsonb(p);end $$;
+revoke all on function public.catalogue_publish(uuid,uuid,text) from public,anon,authenticated;grant execute on function public.catalogue_publish(uuid,uuid,text) to service_role;
+create function public.catalogue_primary_media(p_product uuid,p_media uuid) returns void language plpgsql set search_path='' as $$ begin perform 1 from public.products where id=p_product for update; if not exists(select 1 from public.product_images where id=p_media and product_id=p_product and media_type='image') then raise exception 'Image required';end if;update public.product_images set is_primary=false where product_id=p_product and is_primary;update public.product_images set is_primary=true where id=p_media;end $$;
+revoke all on function public.catalogue_primary_media(uuid,uuid) from public,anon,authenticated;grant execute on function public.catalogue_primary_media(uuid,uuid) to service_role;
+do $$ declare t text;begin foreach t in array array['seller_categories','collections','collection_products','product_options','product_option_values','modifier_groups','modifier_options','product_modifiers'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from anon,authenticated',t);execute format('grant select,insert,update,delete on public.%I to service_role',t);end loop;end $$;
+commit;

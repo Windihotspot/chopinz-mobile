@@ -1,0 +1,4 @@
+import type {Router} from 'vue-router'
+import gsap from 'gsap'
+import AOS from 'aos'
+export function installMotion(router:Router){let tween:gsap.core.Tween|undefined;let frame=0;const animate=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{tween?.revert();AOS.refreshHard();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const root=document.querySelector('.cm-content')||document.querySelector('.v-main');if(root)tween=gsap.fromTo(root,{opacity:.55,y:9},{opacity:1,y:0,duration:.34,ease:'power2.out',clearProps:'opacity,transform'})})};router.afterEach(animate);animate();document.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const el=(e.target as HTMLElement)?.closest('button,.cm-tabs a');if(el&&!el.matches(':disabled'))gsap.fromTo(el,{scale:.97},{scale:1,duration:.24,clearProps:'transform',overwrite:'auto'})})}

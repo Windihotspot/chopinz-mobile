@@ -1,0 +1,2 @@
+import type {RouteRecordRaw} from 'vue-router'
+export const walletRoutes:RouteRecordRaw[]=[{path:'/account/wallet',name:'customer-wallet',component:()=>import('@/pages/wallet/Wallet.vue'),meta:{requiresAuth:true}},{path:'/account/wallet/funding-result',name:'wallet-funding-result',component:()=>import('@/pages/wallet/Wallet.vue'),meta:{requiresAuth:true}},{path:'/admin/wallets',name:'admin-wallets',component:()=>import('@/pages/wallet/WalletAdmin.vue'),meta:{requiresAuth:true}}]
