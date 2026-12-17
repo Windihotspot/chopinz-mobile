@@ -138,6 +138,20 @@ const logError = (error: unknown) => {
   }
 }
 
+// Share concurrent session reads and briefly back off after rate limiting.
+let sessionRequest: ReturnType<typeof supabase.auth.getSession> | undefined
+let blockedUntil = 0
+function readSession() {
+  if (Date.now() < blockedUntil) return Promise.reject(new Error('Authentication temporarily rate limited. Try again shortly.'))
+  if (!sessionRequest) {
+    sessionRequest = supabase.auth.getSession().then(result => {
+      if (result.error?.status === 429) blockedUntil = Date.now() + 60_000
+      return result
+    }).finally(() => { sessionRequest = undefined })
+  }
+  return sessionRequest
+}
+
 /* ---------------- REQUEST INTERCEPTOR ---------------- */
 
 apiClient.interceptors.request.use(
@@ -148,21 +162,10 @@ apiClient.interceptors.request.use(
         config.url = '/' + domainMap[match[1]] + '/' + match[1] + match[2]
       }
     }
-    try {
-      const { data, error } = await supabase.auth.getSession()
-
-      if (error) {
-        console.log('❌ Failed to retrieve Supabase session:', error)
-      }
-
-      const token = data.session?.access_token
-
-      if (token) {
-        config.headers.set('Authorization', `Bearer ${token}`)
-      }
-    } catch (err) {
-      console.log('❌ Error getting Supabase session:', err)
-    }
+    const { data, error } = await readSession()
+    if (error) throw error
+    const token = data.session?.access_token
+    if (token) config.headers.set('Authorization', `Bearer ${token}`)
 
     logRequest(config)
 
@@ -184,20 +187,8 @@ apiClient.interceptors.response.use(
   async (error: unknown) => {
     logError(error)
 
-    if (axios.isAxiosError(error) && error.response?.status === 401) {
-      console.warn('⚠️ Received 401 Unauthorized. Signing out of Supabase.')
-
-      try {
-        const { error: signOutError } = await supabase.auth.signOut()
-
-        if (signOutError) {
-          console.error('❌ Supabase sign-out failed:', signOutError)
-        }
-      } catch (signOutError) {
-        console.error('❌ Error during Supabase sign-out:', signOutError)
-      }
-    }
-
+    // A single endpoint rejection is not proof that the session is invalid.
+    // Do not sign out globally or retry payment mutations automatically.
     return Promise.reject(error)
   }
 )
