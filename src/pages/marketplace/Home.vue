@@ -134,10 +134,11 @@ onBeforeUnmount(() => ctx?.revert())
         </p>
         <div class="cz-cta cz-intro">
           <router-link class="cz-primary" to="/stores"
-            >Explore stores <i class="fa-solid fa-arrow-up-right-from-square" /></router-link
-          ><router-link class="cz-secondary" to="/products"
-            >Shop products <i class="fa-solid fa-arrow-right"
+            >Explore stores <i class="fa-solid fa-arrow-up-right-from-square"
           /></router-link>
+          <!-- <router-link class="cz-secondary" to="/products"
+            >Shop products <i class="fa-solid fa-arrow-right" />
+          </router-link> -->
         </div>
         <div class="cz-mini cz-intro">Food <span /> Grocery <span /> Retail <span /> Wholesale</div>
       </div>
@@ -170,38 +171,7 @@ onBeforeUnmount(() => ctx?.revert())
         One place to discover local businesses, find the things you love and shop on your own terms.
       </p>
     </section>
-    <section class="cz-section">
-      <div class="cz-section-head" data-aos="fade-up">
-        <div>
-          <span class="cz-kicker">01 / EXPLORE</span>
-          <h2>What are you shopping for?</h2>
-        </div>
-        <router-link to="/categories"
-          >All categories <i class="fa-solid fa-arrow-right"
-        /></router-link>
-      </div>
-      <div class="cz-category-grid">
-        <router-link
-          v-for="(c, i) in categories"
-          :key="c.name"
-          :to="categoryLink(c)"
-          class="cz-category"
-          data-aos="fade-up"
-          :data-aos-delay="i * 70"
-          ><div class="cz-category-photo">
-            <img v-if="image(c.file)" :src="image(c.file)" :alt="c.name" loading="lazy" /><i
-              v-else
-              :class="['fa-solid', c.icon]"
-            />
-          </div>
-          <div class="cz-category-copy">
-            <small>0{{ i + 1 }}</small>
-            <h3>{{ c.name }}</h3>
-            <p>{{ c.description }}</p>
-            <span class="cz-arrow"><i class="fa-solid fa-arrow-up-right-from-square" /></span></div
-        ></router-link>
-      </div>
-    </section>
+   
     <p v-if="error" class="mp-error" role="alert">
       {{ error }} <button @click="load">Retry</button>
     </p>
@@ -211,10 +181,7 @@ onBeforeUnmount(() => ctx?.revert())
     <template v-else-if="!error"
       ><section class="cz-section">
         <div class="cz-section-head" data-aos="fade-up">
-          <div>
-            <span class="cz-kicker">02 / DISCOVER</span>
-            <h2>Meet your local favourites.</h2>
-          </div>
+         
           <router-link to="/stores">All stores <i class="fa-solid fa-arrow-right" /></router-link>
         </div>
         <div class="mp-store-grid">
