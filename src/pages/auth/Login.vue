@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -117,9 +116,7 @@ function login() {
           Marketplace
         </router-link>
 
-        <p class="cz-kicker mt-6">
-          {{ isSeller ? 'SELLER CENTRE' : 'WELCOME BACK' }}
-        </p>
+       
 
         <h1 class="text-3xl font-bold text-[#14251C]">
           {{
@@ -161,7 +158,7 @@ function login() {
         >
 
           <!-- Email -->
-          <label>
+          <label class="mt-4">
             Email address
 
             <input
