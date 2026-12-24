@@ -1,1 +1,1102 @@
-.cz-wallet{max-width:820px;margin:32px auto;padding:16px;color:#163326;font-family:inherit}.cz-wallet h1{font-size:clamp(24px,4vw,36px);font-weight:800}.cz-wallet h2{font-size:20px;font-weight:700}.cw-balance{background:linear-gradient(125deg,#00532d,#087d43);color:white;border-radius:24px;padding:28px;margin:20px 0;box-shadow:0 12px 32px #00532d22}.cw-balance h2{font-size:clamp(30px,6vw,46px);margin:14px 0}.cw-balance button{color:white;background:transparent;border:0;margin-left:10px}.cw-panel{background:white;border:1px solid #e1eae4;border-radius:18px;padding:20px;margin:16px 0}.cw-panel form{display:grid;gap:12px}.cw-panel label{display:grid;gap:6px;font-size:14px}.cw-panel input,.cw-panel select{border:1px solid #d8e4dc;border-radius:10px;padding:12px;width:100%;background:#f8faf8}.cw-primary{background:#00532d;color:white;border:0;border-radius:10px;padding:13px;font-weight:700}.cz-wallet button:disabled,.cw-primary:disabled{opacity:.45;cursor:not-allowed}.cw-row,.cw-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #edf1ee}.cw-row small{display:block;color:#65786b;overflow-wrap:anywhere}.cw-row>div{min-width:0}.cw-credit{color:#008943}.cw-error{color:#b42318}.cw-actions button{padding:8px;border:1px solid #d8e4dc;border-radius:8px}
+
+/* ==========================================
+   WALLET DESIGN SYSTEM
+========================================== */
+
+.cz-wallet {
+  --cw-green: #00532d;
+  --cw-deep: #003b22;
+  --cw-emerald: #087640;
+  --cw-text: #183126;
+  --cw-muted: #718278;
+  --cw-border: #e1e9e3;
+  --cw-soft: #edf5ee;
+
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+
+  width: 100%;
+  max-width: 820px;
+  min-width: 0;
+
+  margin: 0 auto;
+  padding: 0 0 20px;
+
+  color: var(--cw-text);
+  font-family: inherit;
+}
+
+.cz-wallet,
+.cz-wallet * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   PREMIUM WALLET BALANCE CARD
+========================================== */
+
+.cz-wallet .cw-balance {
+  position: relative;
+  isolation: isolate;
+
+  overflow: hidden;
+
+  min-height: 175px;
+
+  margin: 0;
+  padding: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 23px;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(92, 205, 132, 0.2),
+      transparent 60%
+    ),
+    linear-gradient(
+      125deg,
+      #003b22 0%,
+      #00532d 52%,
+      #087640 100%
+    );
+
+  color: #fff;
+
+  box-shadow:
+    0 9px 25px rgba(0, 83, 45, 0.15);
+}
+
+.cw-balance-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+/* Decorative elements */
+
+.cw-card-orb {
+  position: absolute;
+  z-index: -1;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.cw-orb-one {
+  top: -120px;
+  right: -75px;
+
+  width: 250px;
+  height: 250px;
+
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.cw-orb-two {
+  top: -105px;
+  right: -60px;
+
+  width: 250px;
+  height: 250px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cw-orb-three {
+  bottom: -130px;
+  left: -65px;
+
+  width: 220px;
+  height: 220px;
+
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.cw-card-pattern {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  background: repeating-radial-gradient(
+    circle at 100% 0%,
+    transparent 0,
+    transparent 20px,
+    rgba(255, 255, 255, 0.045) 21px,
+    transparent 22px
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   WALLET CARD TOP
+========================================== */
+
+.cw-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cw-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #c7e3d0;
+
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1.5px;
+}
+
+.cw-card-brand i {
+  color: #fff;
+  font-size: 17px;
+}
+
+.cz-wallet .cw-refresh {
+  display: grid;
+  place-items: center;
+
+  width: 33px;
+  height: 33px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 11px;
+
+  background: rgba(255, 255, 255, 0.09);
+
+  color: #fff;
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+/* ==========================================
+   BALANCE VALUE
+========================================== */
+
+.cw-balance-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cw-balance-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #c5dfce;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cz-wallet .cw-eye {
+  display: grid;
+  place-items: center;
+
+  width: 27px;
+  height: 27px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.09);
+
+  color: #c7e3d0;
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.cz-wallet .cw-balance-value {
+  margin: 0;
+
+  color: #fff;
+
+  font-size: clamp(29px, 7.5vw, 42px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   CARD FOOTER
+========================================== */
+
+.cw-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+
+  color: #c0dcca;
+
+  font-size: 10px;
+}
+
+.cw-card-secure {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cw-card-secure i {
+  color: #b2e2c0;
+  font-size: 13px;
+}
+
+/* ==========================================
+   WHITE PANELS
+========================================== */
+
+.cz-wallet .cw-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 19px;
+
+  border: 1px solid var(--cw-border);
+  border-radius: 21px;
+
+  background: #fff;
+
+  box-shadow:
+    0 4px 16px rgba(0, 40, 20, 0.035);
+}
+
+.cw-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cw-panel-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid #dceadf;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    145deg,
+    #f1f7f2,
+    #e0eee3
+  );
+
+  color: var(--cw-green);
+  font-size: 19px;
+}
+
+.cw-panel-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.cz-wallet .cw-panel-copy h2 {
+  margin: 0 0 5px;
+
+  color: var(--cw-text);
+
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.cw-panel-copy p {
+  margin: 0;
+
+  color: var(--cw-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   FUNDING FORM
+========================================== */
+
+.cz-wallet .cw-funding-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.cw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cz-wallet .cw-field-label {
+  display: block;
+
+  margin: 0;
+
+  color: #52695b;
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.cw-field-help {
+  color: var(--cw-muted);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.cw-validation-error {
+  color: #b84a42;
+}
+
+/* ==========================================
+   QUICK FUNDING AMOUNTS
+========================================== */
+
+.cw-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.cw-preset {
+  min-height: 41px;
+
+  padding: 9px 4px;
+
+  border: 1px solid #e0e9e2;
+  border-radius: 11px;
+
+  background: #f5f9f5;
+
+  color: var(--cw-green);
+
+  font-size: 11px;
+  font-weight: 650;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.cw-preset:hover {
+  border-color: #aacbb3;
+  background: #eaf3eb;
+}
+
+.cw-preset.is-selected {
+  border-color: var(--cw-green);
+
+  background: linear-gradient(
+    135deg,
+    #004426,
+    #00532d,
+    #087640
+  );
+
+  color: #fff;
+
+  box-shadow:
+    0 4px 10px rgba(0, 83, 45, 0.12);
+}
+
+/* ==========================================
+   PREMIUM AMOUNT INPUT
+========================================== */
+
+.cw-amount-field {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-height: 65px;
+
+  padding: 9px 14px;
+
+  border: 1px solid #dce6de;
+  border-radius: 15px;
+
+  background: #fff;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cw-amount-field:focus-within {
+  border-color: var(--cw-green);
+
+  box-shadow:
+    0 0 0 3px rgba(0, 83, 45, 0.07);
+}
+
+.cw-currency {
+  color: var(--cw-green);
+
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.cz-wallet .cw-amount-field input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 7px 0;
+
+  border: 0;
+  border-radius: 0;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--cw-text);
+
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.7px;
+
+  box-shadow: none;
+}
+
+.cw-amount-field input::placeholder {
+  color: #b5c2b8;
+}
+
+.cw-currency-code {
+  padding: 7px 9px;
+
+  border-radius: 7px;
+
+  background: #edf5ee;
+
+  color: var(--cw-green);
+
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.cw-amount-field.cw-field-invalid {
+  border-color: #d58e88;
+}
+
+/* ==========================================
+   VUETIFY GATEWAY SELECT
+========================================== */
+
+.cz-wallet .cw-gateway-select {
+  width: 100%;
+}
+
+.cw-gateway-select .v-field {
+  min-height: 53px;
+
+  border-radius: 13px !important;
+
+  background: #fff;
+}
+
+.cw-gateway-select .v-field__outline {
+  --v-field-border-opacity: 0.35;
+}
+
+.cw-gateway-select .v-field--focused {
+  color: var(--cw-green);
+}
+
+.cw-gateway-select .v-field__input {
+  color: var(--cw-text);
+
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.cw-gateway-icon {
+  margin-right: 7px;
+
+  color: var(--cw-green);
+  font-size: 16px;
+}
+
+/* ==========================================
+   FUND WALLET BUTTON
+========================================== */
+
+.cz-wallet .cw-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  width: 100%;
+  min-height: 54px;
+
+  padding: 14px 17px;
+
+  border: 0;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    120deg,
+    #003b22,
+    #00532d 55%,
+    #087640
+  );
+
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 18px rgba(0, 83, 45, 0.16);
+}
+
+.cw-primary span {
+  flex: 1;
+  text-align: center;
+}
+
+.cw-primary i {
+  font-size: 12px;
+}
+
+.cz-wallet .cw-primary:disabled {
+  background: #e6ede7;
+
+  color: #8d9f92;
+
+  opacity: 1;
+  box-shadow: none;
+
+  cursor: not-allowed;
+}
+
+.cz-wallet button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cw-payment-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  margin-top: -7px;
+
+  color: #84988a;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.cw-payment-note i {
+  color: #729980;
+}
+
+/* ==========================================
+   TRANSACTION HISTORY
+========================================== */
+
+.cw-transaction-count {
+  display: grid;
+  place-items: center;
+
+  min-width: 28px;
+  height: 28px;
+
+  padding: 0 8px;
+
+  border-radius: 9px;
+
+  background: #edf5ee;
+
+  color: var(--cw-green);
+
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.cw-transaction-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cz-wallet .cw-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #edf1ee;
+}
+
+.cz-wallet .cw-row:first-child {
+  padding-top: 4px;
+}
+
+.cz-wallet .cw-row:last-child {
+  padding-bottom: 0;
+
+  border-bottom: 0;
+}
+
+.cw-transaction-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 41px;
+  height: 41px;
+
+  border: 1px solid #e8ede8;
+  border-radius: 13px;
+
+  background: #f3f5f3;
+
+  color: #718278;
+  font-size: 15px;
+}
+
+.cw-transaction-credit {
+  border-color: #dceade;
+
+  background: #e8f4eb;
+
+  color: var(--cw-emerald);
+}
+
+.cw-transaction-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.cw-transaction-details h3 {
+  margin: 0 0 5px;
+
+  color: var(--cw-text);
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  text-transform: capitalize;
+}
+
+.cw-transaction-details small {
+  display: block;
+
+  margin: 3px 0 0;
+
+  color: var(--cw-muted);
+
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.cw-transaction-details .cw-reference {
+  overflow: hidden;
+
+  color: #9aa79e;
+
+  font-size: 9px;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cw-transaction-amount {
+  flex-shrink: 0;
+
+  max-width: 42%;
+
+  color: var(--cw-text);
+
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+
+  font-variant-numeric: tabular-nums;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.cz-wallet .cw-credit {
+  color: var(--cw-emerald);
+}
+
+/* ==========================================
+   TRANSACTION PAGINATION
+========================================== */
+
+.cw-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid #edf1ee;
+}
+
+.cw-pagination button {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+
+  border: 1px solid #dfe9e1;
+  border-radius: 11px;
+
+  background: #f6f9f6;
+
+  color: var(--cw-green);
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.cw-pagination span {
+  color: var(--cw-muted);
+
+  font-size: 11px;
+}
+
+.cw-pagination strong {
+  color: var(--cw-green);
+}
+
+/* ==========================================
+   EMPTY TRANSACTIONS
+========================================== */
+
+.cw-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+
+  padding: 23px 10px;
+
+  text-align: center;
+}
+
+.cw-empty-icon {
+  display: grid;
+  place-items: center;
+
+  width: 68px;
+  height: 68px;
+
+  border: 1px solid #dfece2;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    145deg,
+    #f0f7f1,
+    #e0eee3
+  );
+
+  color: #6c9b7a;
+  font-size: 28px;
+}
+
+.cw-empty h3 {
+  margin: 4px 0 0;
+
+  color: var(--cw-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cw-empty p {
+  max-width: 250px;
+
+  margin: 0;
+
+  color: var(--cw-muted);
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   ALERTS AND VERIFICATION
+========================================== */
+
+.cw-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 13px;
+
+  border: 1px solid #dceade;
+  border-radius: 13px;
+
+  background: #edf5ee;
+
+  color: var(--cw-green);
+
+  font-size: 12px;
+}
+
+.cw-alert > div,
+.cw-alert > p {
+  flex: 1;
+  min-width: 0;
+}
+
+.cw-alert p {
+  margin: 3px 0 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.cw-alert button {
+  padding: 7px;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: rgba(255, 255, 255, 0.65);
+
+  color: inherit;
+  font-size: 11px;
+
+  cursor: pointer;
+}
+
+.cw-alert-error {
+  border-color: #efd8d5;
+
+  background: #fff3f2;
+
+  color: #b44b43;
+}
+
+.cw-unavailable {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px;
+
+  border: 1px solid #eee3cf;
+  border-radius: 11px;
+
+  background: #fff9ef;
+
+  color: #98743d;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.cw-verify-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 42px;
+
+  padding: 10px;
+
+  border: 1px dashed #c9dfce;
+  border-radius: 11px;
+
+  background: #f5faf5;
+
+  color: var(--cw-green);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+/* ==========================================
+   SKELETON LOADING
+========================================== */
+
+.cw-balance-skeleton {
+  width: 180px;
+  max-width: 100%;
+  height: 36px;
+
+  border-radius: 8px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.1)
+  );
+
+  background-size: 200% 100%;
+
+  animation: cw-shimmer 1.5s infinite linear;
+}
+
+.cw-skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cw-transaction-skeleton {
+  height: 59px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    90deg,
+    #f0f4f0,
+    #e6eee7,
+    #f0f4f0
+  );
+
+  background-size: 200% 100%;
+
+  animation: cw-shimmer 1.5s infinite linear;
+}
+
+@keyframes cw-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.cz-wallet button:focus-visible {
+  outline: 2px solid #75b48a;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 360px) {
+  .cz-wallet {
+    gap: 13px;
+  }
+
+  .cz-wallet .cw-balance {
+    padding: 16px;
+
+    border-radius: 19px;
+  }
+
+  .cw-balance-content {
+    gap: 15px;
+  }
+
+  .cz-wallet .cw-panel {
+    padding: 14px;
+
+    border-radius: 17px;
+  }
+
+  .cw-presets {
+    gap: 5px;
+  }
+
+  .cw-preset {
+    font-size: 10px;
+  }
+
+  .cw-panel-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .cw-transaction-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .cw-transaction-amount {
+    font-size: 11px;
+  }
+
+  .cz-wallet .cw-row {
+    gap: 8px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cz-wallet *,
+  .cz-wallet *::before,
+  .cz-wallet *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
